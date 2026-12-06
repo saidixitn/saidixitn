@@ -1,114 +1,51 @@
-<div align="center">
+## Sai Dixit Naidu
 
-<h1>Sai Dixit Naidu</h1>
+Data pipelines, automation and monitoring.
 
-<p>Data pipelines, automation and monitoring.<br>Mostly Python, Node.js, MongoDB and BigQuery, running under PM2 on Linux.</p>
+I work on the parts of a data stack nobody watches until they break: feeds that go stale overnight, schema errors that quietly pull listings out of search, reports someone rebuilds by hand every morning. I replace them with small, supervised services that run on schedule and only speak up when something has actually changed.
 
-<a href="https://saidixit.vercel.app/"><img src="https://img.shields.io/badge/Website-0D1117?style=flat-square&logo=vercel&logoColor=white" alt="Website" /></a>
-<a href="https://www.linkedin.com/in/sai-dixit"><img src="https://img.shields.io/badge/LinkedIn-0D1117?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-<a href="https://x.com/SaiDixitNaidu"><img src="https://img.shields.io/badge/X-0D1117?style=flat-square&logo=x&logoColor=white" alt="X" /></a>
+Most of what I build sits between a database and the people who depend on it. Data comes in from partner feeds and APIs, gets cleaned and checked in MongoDB, moves into BigQuery and Google Sheets for reporting, and is watched by monitors that know the difference between a real problem and normal noise. Every piece runs as a supervised process on Linux, so failures restart themselves and leave a log behind.
 
-</div>
+[Website](https://saidixit.vercel.app/) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/sai-dixit) &nbsp;·&nbsp; [X](https://x.com/SaiDixitNaidu)
 
-<br>
+---
 
-I work on the parts of a data stack that nobody watches until they break: feeds that go stale overnight, schema errors that quietly pull listings out of Google for Jobs, reports someone rebuilds by hand every morning. I replace those with small, supervised services that run on schedule and only speak up when something has actually changed.
+### Projects
 
-## How the pieces fit
+**[skills](https://github.com/saidixitn/skills)**\
+A library of reusable skills for AI coding agents such as Claude Code, Cursor and Gemini CLI. Each skill is written from a system I actually run in production, not from documentation: MongoDB aggregation and cursor streaming, BigQuery ingestion, two-way Google Sheets sync, PM2 server setup, Cloudflare Workers, Postman and Newman API testing, scraping and uptime monitoring. Skills install one at a time or as a full set with a single command, so an agent picks up working patterns instead of guessing.
 
-```mermaid
-flowchart LR
-    A[Partner feeds] -->|HEAD polling| B[(MongoDB)]
-    B -->|cursor streams| C[Clean, validate, dedupe]
-    C --> D[(BigQuery)]
-    C --> E[Google Sheets]
-    C --> F[Schema checks]
-    F -->|diff vs last run| G{Changed?}
-    G -->|yes| H[Telegram / email]
-    G -->|no| I[Nothing sent]
-```
+**[Job-Posting-Alerts](https://github.com/saidixitn/Job-Posting-Alerts)**\
+A monitor for structured job postings across many domains. When a feed fails or a JobPosting schema breaks, listings can drop out of Google for Jobs for weeks before anyone notices. This bot checks feeds with lightweight `HEAD` requests instead of downloading them, takes a lock in MongoDB so two scheduled runs never overlap, and compares every run with the one before it. It sends a Telegram message only when a count falls or a schema error appears, so the alerts stay rare enough that people still read them.
 
-Every job above runs as a PM2 process with restarts, memory limits and rotated logs. No bare crontabs.
+**[antigravity-nodejs](https://github.com/saidixitn/antigravity-nodejs)**\
+An Express API and a set of focused scripts for working with very large MongoDB collections. It handles schema validation, same-city duplicate clustering with Union-Find, indexing audits that sort listings by whether they are crawled and getting views, and partner revenue reconciliation. Small jobs run against a local database by default, while production clusters are resolved at runtime so no connection string is ever committed. Heavy queries stream through cursors with index hints, which keeps memory flat no matter how big the collection gets.
 
-## Projects
+**[vps-automations](https://github.com/saidixitn/vps-automations)** / **[pm2-vps](https://github.com/saidixitn/pm2-vps)**\
+The server layer that keeps everything else running. Instead of loose crontab entries that fail silently, every job is declared in a PM2 ecosystem file with automatic restarts, memory limits and rotated logs. The fleet loads click and view events into BigQuery, syncs daily metrics to Google Sheets, watches domain, SSL and proxy expiry dates, sends email and Telegram digests, exposes a small FastAPI endpoint for health checks, and takes nightly `mongodump` backups for recovery.
 
-<table>
-<tr>
-<td width="50%" valign="top">
+**[Python](https://github.com/saidixitn/Python)**\
+The everyday toolbox: daily stats pipelines, unique-click analysis, revenue syncs for syndication partners, Sheets-to-BigQuery transfers, expiry audits and generated FAQ content. Each script does one job and takes its configuration from environment variables, so the same code runs locally and on the server, and credentials never end up in Git.
 
-#### [skills](https://github.com/saidixitn/skills)
+**[daybook](https://github.com/saidixitn/daybook)**\
+A daily planner that puts what is happening right now at the top of the screen, with schedule, tasks, check-ins and insights one glance away. It is built with plain HTML, CSS and JavaScript, with no framework and no build step. All data stays in the browser, so it opens instantly, works offline as a PWA, costs nothing to host, and also ships as an Android app through Capacitor. [Live demo](https://daybook-test.vercel.app)
 
-Reusable skills for AI coding agents (Claude Code, Cursor, Gemini CLI, Antigravity), each written from a system I actually run: MongoDB streaming, BigQuery loads, Sheets sync, PM2, Cloudflare Workers, Newman tests, scraping.
+---
 
-```bash
-npx degit saidixitn/skills/skills/mongodb ./mongodb
-```
+### Stack
 
-</td>
-<td width="50%" valign="top">
+- **Languages** — Python, JavaScript, SQL, Bash
+- **Data** — MongoDB, BigQuery, pandas, Google Sheets API, Search Console API
+- **Backend** — Node.js, Express, FastAPI, REST APIs
+- **Ops** — Linux, PM2, cron, GitHub Actions, Cloudflare Workers, Postman, Newman
+- **Domain** — Google for Jobs, JobPosting structured data, indexing diagnostics, technical SEO
 
-#### [Job-Posting-Alerts](https://github.com/saidixitn/Job-Posting-Alerts)
+---
 
-Watches job postings across many domains for indexing and schema problems. Checks feeds with `HEAD` requests, locks runs in MongoDB so schedulers never overlap, and compares each run with the previous one. It messages Telegram only when a count drops or a schema breaks.
+### Principles
 
-<sub>Python · MongoDB · GitHub Actions · Telegram</sub>
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-#### [antigravity-nodejs](https://github.com/saidixitn/antigravity-nodejs)
-
-Express API and script set for large MongoDB collections: schema validation, duplicate clustering with Union-Find, indexing audits, revenue reconciliation. Connection strings are resolved at runtime, never committed. Queries stream through cursors with index hints, so memory stays flat.
-
-<sub>Node.js · Express · MongoDB · PM2</sub>
-
-</td>
-<td width="50%" valign="top">
-
-#### [vps-automations](https://github.com/saidixitn/vps-automations) / [pm2-vps](https://github.com/saidixitn/pm2-vps)
-
-The server side of everything else. PM2 ecosystem files define each job. They load events into BigQuery, sync Sheets, track domain, SSL and proxy expiry, serve a small FastAPI health check, and run nightly `mongodump` backups.
-
-<sub>Python · PM2 · FastAPI · BigQuery</sub>
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-#### [Python](https://github.com/saidixitn/Python)
-
-Day-to-day data scripts: daily stats, unique-click analysis, partner revenue syncs, Sheets to BigQuery transfers, expiry audits. Config comes from environment variables and each script does one thing.
-
-<sub>Python · pandas · MongoDB · BigQuery</sub>
-
-</td>
-<td width="50%" valign="top">
-
-#### [daybook](https://github.com/saidixitn/daybook) &nbsp;<sub>[demo](https://daybook-test.vercel.app)</sub>
-
-A daily planner with no backend. Plain HTML, CSS and JavaScript, no build step. Data stays in the browser, it works offline as a PWA, and it ships to Android through Capacitor.
-
-<sub>JavaScript · PWA · Capacitor</sub>
-
-</td>
-</tr>
-</table>
-
-## Stack
-
-<img src="https://skillicons.dev/icons?i=python,js,nodejs,express,fastapi,mongodb,gcp,linux,bash,githubactions,cloudflare,postman&theme=dark" alt="Python, JavaScript, Node.js, Express, FastAPI, MongoDB, Google Cloud, Linux, Bash, GitHub Actions, Cloudflare, Postman" />
-
-**Data** &nbsp; MongoDB, BigQuery, pandas, Google Sheets API, Search Console API<br>
-**Backend** &nbsp; Node.js, Express, FastAPI<br>
-**Ops** &nbsp; Linux, PM2, cron, GitHub Actions, Cloudflare Workers, Postman / Newman<br>
-**Domain** &nbsp; Google for Jobs, JobPosting structured data, indexing diagnostics
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saidixitn/saidixitn/output/github-contribution-grid-snake-dark.svg">
-  <img alt="Contribution graph" src="https://raw.githubusercontent.com/saidixitn/saidixitn/output/github-contribution-grid-snake.svg">
-</picture>
+- **Alert on change, not on state.** A message that repeats every day gets ignored. A message that says something changed gets read.
+- **Fix problems at the source.** Clean the data or correct the query instead of adding another layer on top.
+- **If it runs every day, a process should run it.** Routine work belongs to a supervised job, not to someone's memory.
+- **Stream data, don't load it all.** Cursors and batches keep memory steady as the data grows.
+- **Fewer dependencies, less to break.** Plain tools start fast, are easy to debug and stay boring to operate.
