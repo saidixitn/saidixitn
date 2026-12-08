@@ -12,6 +12,10 @@ Most of what I build sits between a database and the people who depend on it. Da
 
 ### Projects
 
+**[Free Dev Tools](https://github.com/saidixitn/free-dev-tools)** &nbsp;·&nbsp; [Website](https://saidixitn.github.io/free-dev-tools/)\
+A list of free developer tools (hosting, databases, auth, email, AI APIs and more) that checks itself. A GitHub Actions bot visits every tool several times a day, reads its plans page and confirms the free plan still matches the list. AI answers only count when they quote the page word for word, and a tool moves to the Free Tier Graveyard only after two checks on different days agree. The whole thing runs on free tiers and publishes a searchable site, an RSS feed and a JSON API.\
+![tools](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fsaidixitn.github.io%2Ffree-dev-tools%2Fapi%2Fstats.json&query=%24.tools&label=tools%20tracked&color=2ea44f) ![verified](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fsaidixitn.github.io%2Ffree-dev-tools%2Fapi%2Fstats.json&query=%24.verified&label=free%20plans%20verified&color=2ea44f) ![changes](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fsaidixitn.github.io%2Ffree-dev-tools%2Fapi%2Fstats.json&query=%24.changes_7d&label=changes%20this%20week&color=0969da)
+
 **[skills](https://github.com/saidixitn/skills)**\
 A library of reusable skills for AI coding agents such as Claude Code, Cursor and Gemini CLI. Each skill is written from a system I actually run in production, not from documentation: MongoDB aggregation and cursor streaming, BigQuery ingestion, two-way Google Sheets sync, PM2 server setup, Cloudflare Workers, Postman and Newman API testing, scraping and uptime monitoring. Skills install one at a time or as a full set with a single command, so an agent picks up working patterns instead of guessing.
 
